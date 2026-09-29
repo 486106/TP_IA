@@ -1,0 +1,24 @@
+Bah Mamadou Saliou
+
+---Pour la compiler et l'exection des class on se place sur le dossier src on exectant ces commandes suivantes 
+
+TP01
+ ----Pour compiler tous les fichier .java dans mon modelling
+src$ javac -d ../build -cp .:../lib/tests.jar modelling/*.java
+----Pour compiler ma demo
+src$ javac -d ../build -cp .:../lib/tests.jar modelling/Lance.java
+----Pour lancer ma demo
+src$ java -cp "../build/:../lib/tests.jar"  modelling.Lance
+---Pour lancer les tests
+src$ java -cp "../build/:../lib/tests.jar"  modelling.Test
+
+TP02
+  ----Pour compiler tous les fichier .java dans mon planning
+javac -d ../build -cp .:../lib/tests.jar planning/*.java   
+  --Pour compiler ma demo
+src$ javac -d ../build -cp .:../lib/tests.jar planning/TestPlanner.java 
+  ---Pour lancer  ma demo
+src$ java -cp "../build/:../lib/tests.jar"  planning.TestPlanner
+  -- Pour lancer mes tests
+src$ java -cp "../build/:../lib/tests.jar"  planning.Test2
+
