@@ -3,6 +3,11 @@ package planning;
 import java.util.*;
 import modelling.Variable;
 
+/**
+ * Planificateur utilisant l'algorithme A*.
+ * Combine le coût réel (Dijkstra) et une heuristique pour guider la recherche.
+ * Optimal si l'heuristique est admissible.
+ */
 public class AStarPlanner implements Planner {
 
     private Map<Variable, Object> initialState;
@@ -12,6 +17,14 @@ public class AStarPlanner implements Planner {
     private int exploredNodes = 0;
     private boolean nodeCountActive = false;
 
+    /**
+     * Construit un planificateur A*.
+     *
+     * @param initialState l'état initial
+     * @param actions      les actions disponibles
+     * @param goal         le but à atteindre
+     * @param heuristic    l'heuristique à utiliser
+     */
     public AStarPlanner(Map<Variable, Object> initialState, Set<Action> actions,
                         Goal goal, Heuristic heuristic) {
         this.initialState = initialState;
@@ -24,21 +37,15 @@ public class AStarPlanner implements Planner {
     public List<Action> plan() {
         exploredNodes = 0;
 
-   
         if (goal.isSatisfiedBy(initialState)) {
             return new ArrayList<>();
         }
 
-     
         Map<Map<Variable, Object>, Integer> distance = new HashMap<>();
-    
         Map<Map<Variable, Object>, Float> value = new HashMap<>();
-    
         Map<Map<Variable, Object>, Map<Variable, Object>> father = new HashMap<>();
-     
         Map<Map<Variable, Object>, Action> actionFromParent = new HashMap<>();
 
-     
         PriorityQueue<AStarNode> open = new PriorityQueue<>();
 
         distance.put(initialState, 0);
@@ -52,7 +59,6 @@ public class AStarPlanner implements Planner {
 
             if (nodeCountActive) exploredNodes++;
 
-      
             if (goal.isSatisfiedBy(currentState)) {
                 return buildPlan(father, actionFromParent, currentState);
             }
@@ -73,17 +79,23 @@ public class AStarPlanner implements Planner {
             }
         }
 
-        return null; 
+        return null;
     }
 
-  
+    /**
+     * Reconstruit le plan en remontant depuis le but jusqu'à l'état initial.
+     *
+     * @param father           map état → parent
+     * @param actionFromParent map état → action
+     * @param goalState        l'état but
+     * @return le plan dans le bon ordre
+     */
     private List<Action> buildPlan(Map<Map<Variable, Object>, Map<Variable, Object>> father,
                                    Map<Map<Variable, Object>, Action> actionFromParent,
                                    Map<Variable, Object> goalState) {
         List<Action> plan = new ArrayList<>();
         Map<Variable, Object> current = goalState;
 
-     
         while (father.get(current) != null) {
             plan.add(actionFromParent.get(current));
             current = father.get(current);
@@ -93,7 +105,9 @@ public class AStarPlanner implements Planner {
         return plan;
     }
 
-
+    /**
+     * Nœud de la file de priorité, trié par f(n) = g(n) + h(n).
+     */
     private static class AStarNode implements Comparable<AStarNode> {
         Map<Variable, Object> state;
         float fCost;

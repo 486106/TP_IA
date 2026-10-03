@@ -1,4 +1,8 @@
-Bah Mamadou Saliou
+Bah Mamadou Saliou 
+TP 2B
+
+
+# TP Aide à la Décision et Intelligence Artificielle
 
 ---Pour la compiler et l'exection des class on se place sur le dossier src on exectant ces commandes suivantes 
 
@@ -14,11 +18,66 @@ src$ java -cp "../build/:../lib/tests.jar"  modelling.Test
 
 TP02
   ----Pour compiler tous les fichier .java dans mon planning
-javac -d ../build -cp .:../lib/tests.jar planning/*.java   
+src$ javac -d ../build -cp .:../lib/tests.jar planning/*.java   
   --Pour compiler ma demo
 src$ javac -d ../build -cp .:../lib/tests.jar planning/TestPlanner.java 
   ---Pour lancer  ma demo
 src$ java -cp "../build/:../lib/tests.jar"  planning.TestPlanner
   -- Pour lancer mes tests
 src$ java -cp "../build/:../lib/tests.jar"  planning.Test2
+
+
+
+# TP Aide à la Décision et Intelligence Artificielle
+
+
+1. **Modélisation attribut-valeur** (package `modelling`)
+2. **Planification automatique** (package `planning`)
+
+---
+## package du projet 
+- [Partie 1 : Modélisation (modelling)](#partie-1--modélisation-modelling)
+- [Partie 2 : Planification (planning)](#partie-2--planification-planning)
+
+
+
+## Structure du projet
+
+BAH_MAMADOU_SALIOU/
+├── modelling
+│   ├── BooleanVariable.java
+│   ├── Constraint.java
+│   ├── DifferenceConstraint.java
+│   ├── Implication.java
+│   ├── Lance.java // le Main de ce package 
+│   ├── Test.java
+│   ├── UnaryConstraint.java
+│   └── Variable.java
+└── planning
+    ├── Action.java
+    ├── AStarPlanner.java
+    ├── BasicAction.java
+    ├── BasicGoal.java
+    ├── BFSPlanner.java
+    ├── DFSPlanner.java
+    ├── DijkstraPlanner.java
+    ├── Goal.java
+    ├── Heuristic.java
+    ├── Planner.java
+    ├── Test2.java
+    └── TestPlanner.java // le Main de ce package 
+
+
+# Partie 1 : Modélisation (modelling)
+
+Ce package pose les bases de la représentation d'un problème sous forme de variables et de contraintes. La classe `Variable` associe un nom à un domaine de valeurs possibles, et sert de brique élémentaire à tout le reste du projet — c'est elle qui sera utilisée comme clé dans les `HashMap` grâce à des méthodes `equals` et `hashCode` définies uniquement sur le nom. Autour d'elle gravitent plusieurs types de contraintes implémentant l'interface `Constraint` : `UnaryConstraint` qui restreint une seule variable à un ensemble de valeurs autorisées, `DifferenceConstraint` qui impose que deux variables aient des valeurs différentes, et `Implication` qui exprime une règle conditionnelle du type « si x vaut ceci, alors y doit valoir cela ». La classe `BooleanVariable` est un cas particulier de `Variable` dont le domaine est fixé à `{true, false}`. Enfin, la classe `Lance` sert de programme de démonstration en montrant comment instancier ces objets et vérifier si une affectation satisfait ou non chaque contrainte.
+
+---
+
+# Partie 2 : Planification (planning)
+
+Ce package implémente des planificateurs capables de trouver une séquence d'actions menant d'un état initial à un état satisfaisant un but. Une action est représentée par la classe `BasicAction`, qui combine une précondition (ce qui doit être vrai avant), un effet (ce qui change après) et un coût. Le but est défini via `BasicGoal`, une instanciation partielle de variables à atteindre. Quatre algorithmes de recherche sont proposés, chacun avec sa stratégie : `DFSPlanner` explore en profondeur, `BFSPlanner` explore en largeur avec une file FIFO, `DijkstraPlanner` trouve le plan de coût minimal grâce à une file de priorité et à une table de distances, et `AStarPlanner` ajoute à Dijkstra une heuristique estimant le coût restant pour guider la recherche plus efficacement. Tous respectent l'interface `Planner`, partagent la même structure (état initial, actions, but stockés en attributs) et intègrent une sonde optionnelle pour compter les nœuds explorés, ce qui permet de comparer leurs performances sur un même problème.
+
+
+
 

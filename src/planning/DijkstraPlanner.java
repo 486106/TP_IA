@@ -3,6 +3,10 @@ package planning;
 import java.util.*;
 import modelling.Variable;
 
+/**
+ * Planificateur utilisant l'algorithme de Dijkstra.
+ * Trouve le plan de coût minimal grâce à une file de priorité.
+ */
 public class DijkstraPlanner implements Planner {
 
     private Map<Variable, Object> initialState;
@@ -11,6 +15,13 @@ public class DijkstraPlanner implements Planner {
     private int exploredNodes = 0;
     private boolean nodeCountActive = false;
 
+    /**
+     * Construit un planificateur Dijkstra.
+     *
+     * @param initialState l'état initial
+     * @param actions      les actions disponibles
+     * @param goal         le but à atteindre
+     */
     public DijkstraPlanner(Map<Variable, Object> initialState, Set<Action> actions, Goal goal) {
         this.initialState = initialState;
         this.actions = actions;
@@ -21,16 +32,12 @@ public class DijkstraPlanner implements Planner {
     public List<Action> plan() {
         exploredNodes = 0;
 
-      
         if (goal.isSatisfiedBy(initialState)) {
             return new ArrayList<>();
         }
 
-     
         Map<Map<Variable, Object>, Integer> distance = new HashMap<>();
-   
         Map<Map<Variable, Object>, Map<Variable, Object>> father = new HashMap<>();
-     
         Map<Map<Variable, Object>, Action> actionFromParent = new HashMap<>();
 
         PriorityQueue<Node> open = new PriorityQueue<>();
@@ -44,7 +51,6 @@ public class DijkstraPlanner implements Planner {
 
             if (nodeCountActive) exploredNodes++;
 
-          
             if (goal.isSatisfiedBy(currentState)) {
                 return buildPlan(father, actionFromParent, currentState);
             }
@@ -54,7 +60,6 @@ public class DijkstraPlanner implements Planner {
                     Map<Variable, Object> nextState = action.successor(currentState);
                     int newCost = distance.get(currentState) + action.getCost();
 
-                 
                     if (!distance.containsKey(nextState) || newCost < distance.get(nextState)) {
                         distance.put(nextState, newCost);
                         father.put(nextState, new HashMap<>(currentState));
@@ -68,24 +73,32 @@ public class DijkstraPlanner implements Planner {
         return null;
     }
 
-   
+    /**
+     * Reconstruit le plan en remontant depuis le but jusqu'à l'état initial.
+     *
+     * @param father           map état → parent
+     * @param actionFromParent map état → action
+     * @param goalState        l'état but
+     * @return le plan dans le bon ordre
+     */
     private List<Action> buildPlan(Map<Map<Variable, Object>, Map<Variable, Object>> father,
                                    Map<Map<Variable, Object>, Action> actionFromParent,
                                    Map<Variable, Object> goalState) {
         List<Action> plan = new ArrayList<>();
         Map<Variable, Object> current = goalState;
 
-      
         while (father.get(current) != null) {
             plan.add(actionFromParent.get(current));
             current = father.get(current);
         }
 
-    
         Collections.reverse(plan);
         return plan;
     }
 
+    /**
+     * Nœud de la file de priorité, trié par coût croissant.
+     */
     private static class Node implements Comparable<Node> {
         Map<Variable, Object> state;
         int cost;
