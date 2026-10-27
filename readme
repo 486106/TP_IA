@@ -1,82 +1,111 @@
 Bah Mamadou Saliou 
 TP 2B
 
+Liens git du projet pour la partie 2  : Clone : git clone https://redmine-etu.unicaen.fr/git/tp_ia
+
 
 # TP Aide à la Décision et Intelligence Artificielle
 
 ---Pour la compiler et l'exection des class on se place sur le dossier src on exectant ces commandes suivantes 
 
 TP01
- ----Pour compiler tous les fichier .java dans mon modelling
-src$ javac -d ../build -cp .:../lib/tests.jar modelling/*.java
+ ----Pour compiler tous les fichier .java dans mon cp
+src$ javac -d ../build -cp .:../lib/tests.jar cp/*.java
 ----Pour compiler ma demo
-src$ javac -d ../build -cp .:../lib/tests.jar modelling/Lance.java
+src$ javac -d ../build -cp .:../lib/tests.jar cp/Demo.java
 ----Pour lancer ma demo
-src$ java -cp "../build/:../lib/tests.jar"  modelling.Lance
+src$ java -cp "../build/:../lib/tests.jar"  cp.Demo
 ---Pour lancer les tests
-src$ java -cp "../build/:../lib/tests.jar"  modelling.Test
+src$ java -cp "../build/:../lib/tests.jar"  cp.Test3
 
 TP02
-  ----Pour compiler tous les fichier .java dans mon planning
-src$ javac -d ../build -cp .:../lib/tests.jar planning/*.java   
+  ----Pour compiler tous les fichier .java dans mon datamining
+src$ javac -d ../build -cp .:../lib/tests.jar datamining/*.java   
   --Pour compiler ma demo
-src$ javac -d ../build -cp .:../lib/tests.jar planning/TestPlanner.java 
+src$ javac -d ../build -cp .:../lib/tests.jar datamining/Demo.java 
   ---Pour lancer  ma demo
-src$ java -cp "../build/:../lib/tests.jar"  planning.TestPlanner
+src$ java -cp "../build/:../lib/tests.jar"  datamining.Demo
   -- Pour lancer mes tests
-src$ java -cp "../build/:../lib/tests.jar"  planning.Test2
+src$ java -cp "../build/:../lib/tests.jar"  datamining.Test4
 
 
 
 # TP Aide à la Décision et Intelligence Artificielle
 
-
-1. **Modélisation attribut-valeur** (package `modelling`)
-2. **Planification automatique** (package `planning`)
-
 ---
 ## package du projet 
-- [Partie 1 : Modélisation (modelling)](#partie-1--modélisation-modelling)
-- [Partie 2 : Planification (planning)](#partie-2--planification-planning)
+- [Partie 3 :  (cp)]
+- [Partie 4 :  (datamining)]
 
 
 
 ## Structure du projet
 
 BAH_MAMADOU_SALIOU/
-├── modelling
-│   ├── BooleanVariable.java
-│   ├── Constraint.java
-│   ├── DifferenceConstraint.java
-│   ├── Implication.java
-│   ├── Lance.java // le Main de ce package 
-│   ├── Test.java
-│   ├── UnaryConstraint.java
-│   └── Variable.java
-└── planning
-    ├── Action.java
-    ├── AStarPlanner.java
-    ├── BasicAction.java
-    ├── BasicGoal.java
-    ├── BFSPlanner.java
-    ├── DFSPlanner.java
-    ├── DijkstraPlanner.java
-    ├── Goal.java
-    ├── Heuristic.java
-    ├── Planner.java
-    ├── Test2.java
-    └── TestPlanner.java // le Main de ce package 
+    cp
+│   ├── AbstractSolver.java
+│   ├── ArcConsistency.java
+│   ├── BacktrackSolver.java
+│   ├── Demo.java
+│   ├── DomainSizeVariableHeuristic.java
+│   ├── HeuristicMACSolver.java
+│   ├── MACSolver.java
+│   ├── NbConstraintsVariableHeuristic.java
+│   ├── RandomValueHeuristic.java
+│   ├── Solver.java
+│   ├── Test3.java
+│   ├── ValueHeuristic.java
+│   └── VariableHeuristic.java
+├── datamining
+│   ├── AbstractAssociationRuleMiner.java
+│   ├── AbstractItemsetMiner.java
+│   ├── Apriori.java
+│   ├── AssociationRule.java
+│   ├── AssociationRuleMiner.java
+│   ├── BooleanDatabase.java
+│   ├── BruteForceAssociationRuleMiner.java
+│   ├── Demo.java
+│   ├── Itemset.java
+│   ├── ItemsetMiner.java
+│   └── Test4.java
 
 
-# Partie 1 : Modélisation (modelling)
+Partie 3 : Programmation par contraintes (cp)
+ici nous avons 4 solver qui nous permet de résoudre un problem csp 
 
-Ce package pose les bases de la représentation d'un problème sous forme de variables et de contraintes. La classe `Variable` associe un nom à un domaine de valeurs possibles, et sert de brique élémentaire à tout le reste du projet — c'est elle qui sera utilisée comme clé dans les `HashMap` grâce à des méthodes `equals` et `hashCode` définies uniquement sur le nom. Autour d'elle gravitent plusieurs types de contraintes implémentant l'interface `Constraint` : `UnaryConstraint` qui restreint une seule variable à un ensemble de valeurs autorisées, `DifferenceConstraint` qui impose que deux variables aient des valeurs différentes, et `Implication` qui exprime une règle conditionnelle du type « si x vaut ceci, alors y doit valoir cela ». La classe `BooleanVariable` est un cas particulier de `Variable` dont le domaine est fixé à `{true, false}`. Enfin, la classe `Lance` sert de programme de démonstration en montrant comment instancier ces objets et vérifier si une affectation satisfait ou non chaque contrainte.
+1. BacktrackSolver
+Explore l'espace de recherche en profondeur avec retour arrière : il essaie chaque valeur d'une variable, puis revient en arrière (backtrack) dès qu'une contrainte est violée. Simple mais peut être lent sur de gros problèmes.
 
----
+2. MACSolver
+Combine le backtracking avec la cohérence d'arc (AC1) : avant chaque exploration, il filtre les domaines pour supprimer les valeurs sans support. Détecte les conflits plus tôt que le Backtrack seul, donc explore moins de nœuds.
 
-# Partie 2 : Planification (planning)
+3. HeuristicMACSolver
+C'est un MACSolver qui utilise deux heuristiques : une pour choisir la variable (ex : plus petit domaine) et une pour ordonner les valeurs (ex : aléatoire). Il ne change pas la solution trouvée, mais accélère la recherche en choisissant les "bons" nœuds en premier.
 
-Ce package implémente des planificateurs capables de trouver une séquence d'actions menant d'un état initial à un état satisfaisant un but. Une action est représentée par la classe `BasicAction`, qui combine une précondition (ce qui doit être vrai avant), un effet (ce qui change après) et un coût. Le but est défini via `BasicGoal`, une instanciation partielle de variables à atteindre. Quatre algorithmes de recherche sont proposés, chacun avec sa stratégie : `DFSPlanner` explore en profondeur, `BFSPlanner` explore en largeur avec une file FIFO, `DijkstraPlanner` trouve le plan de coût minimal grâce à une file de priorité et à une table de distances, et `AStarPlanner` ajoute à Dijkstra une heuristique estimant le coût restant pour guider la recherche plus efficacement. Tous respectent l'interface `Planner`, partagent la même structure (état initial, actions, but stockés en attributs) et intègrent une sonde optionnelle pour compter les nœuds explorés, ce qui permet de comparer leurs performances sur un même problème.
+4. ArcConsistency (pas un solveur, mais un outil utilisé par MAC)
+Ce n'est pas un solveur à proprement parler, mais une classe de filtrage : enforceNodeConsistency filtre les contraintes unaires, revise filtre les contraintes binaires, et ac1 applique revise jusqu'à stabilité. Elle est utilisée par MACSolver et HeuristicMACSolver.
+
+# Partie 4 : datamining
+
+1. BooleanDatabase
+Représente la base de données : un ensemble d'items et une liste de transactions. C'est la donnée d'entrée pour tous les algorithmes.
+
+2. Itemset
+Représente un ensemble d'items (un motif) avec sa fréquence dans la base. Sert à stocker les résultats d'Apriori.
+
+3. Apriori (extracteur d'itemsets)
+Implémente l'algorithme Apriori : génère les itemsets fréquents niveau par niveau, en s'appuyant sur l'anti-monotonie (si un itemset est fréquent, tous ses sous-ensembles le sont). Utilise frequentSingletons, combine et allSubsetsFrequent pour élaguer.
+
+4. AssociationRule
+Représente une règle d'association X → Y avec sa fréquence et sa confiance. Sert à stocker les résultats du mineur de règles.
+
+5. BruteForceAssociationRuleMiner (extracteur de règles)
+Implémente l'extraction de règles par force brute : pour chaque itemset fréquent, il génère tous les sous-ensembles possibles comme prémisses, calcule la confiance de chaque règle, et ne garde que celles qui dépassent le seuil. Utilise allCandidatePremises.
+
+6. AbstractItemsetMiner / AbstractAssociationRuleMiner (classes abstraites)
+Centralisent les attributs communs (la base de données) et les méthodes utilitaires (frequency, confidence, COMPARATOR). Évitent la duplication de code entre les extracteurs.
+
+
 
 
 
