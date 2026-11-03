@@ -46,4 +46,9 @@ public class DifferenceConstraint implements Constraint {
         }
         return !assignment.get(v1).equals(assignment.get(v2));
     }
+
+    @Override
+    public String toString() {
+        return v1 + " ≠ " + v2;
+    }
 }

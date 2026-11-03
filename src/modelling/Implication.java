@@ -63,4 +63,8 @@ public class Implication implements Constraint {
         // Sinon, v2 doit être dans s2
         return s2.contains(value2);
     }
+    @Override 
+    public String toString() {
+    return "(" + v1 + " ∈ " + s1 + ") → (" + v2 + " ∈ " + s2 + ")";
+    }
 }

@@ -46,4 +46,8 @@ public class UnaryConstraint implements Constraint {
         }
         return allowedValues.contains(assignment.get(variable));
     }
+    @Override
+    public String toString() {
+        return variable + " ∈ " + allowedValues;
+    }
 }

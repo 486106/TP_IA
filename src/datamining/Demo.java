@@ -28,18 +28,20 @@ public class Demo {
 
         BooleanDatabase db = new BooleanDatabase(items);
 
-       
+        //j'ai pris un exemple dans le cours  
+
+        // TID 1 : A B C D E
         db.add(new HashSet<>(Arrays.asList(a, b, c, d, e)));
-     
+        // TID 2 : A C
         db.add(new HashSet<>(Arrays.asList(a, c)));
-        
+        // TID 3 : A B C D
         db.add(new HashSet<>(Arrays.asList(a, b, c, d)));
-        
+        // TID 4 : B C
         db.add(new HashSet<>(Arrays.asList(b, c)));
-        
+        // TID 5 : A B C
         db.add(new HashSet<>(Arrays.asList(a, b, c)));
-        
-        db.add(new HashSet<>(Arrays.asList(e)));
+        // TID 6 : E
+        db.add(new HashSet<>(Arrays.asList(e))) ;
 
         System.out.println("=== Base de données ===");
         System.out.println("Items : " + items);

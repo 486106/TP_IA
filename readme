@@ -8,7 +8,7 @@ Liens git du projet pour la partie 2  : Clone : git clone https://redmine-etu.un
 
 ---Pour la compiler et l'exection des class on se place sur le dossier src on exectant ces commandes suivantes 
 
-TP01
+
  ----Pour compiler tous les fichier .java dans mon cp
 src$ javac -d ../build -cp .:../lib/tests.jar cp/*.java
 ----Pour compiler ma demo
@@ -18,7 +18,7 @@ src$ java -cp "../build/:../lib/tests.jar"  cp.Demo
 ---Pour lancer les tests
 src$ java -cp "../build/:../lib/tests.jar"  cp.Test3
 
-TP02
+
   ----Pour compiler tous les fichier .java dans mon datamining
 src$ javac -d ../build -cp .:../lib/tests.jar datamining/*.java   
   --Pour compiler ma demo

@@ -32,4 +32,9 @@ public class BasicGoal implements Goal {
         }
         return true;
     }
+
+    @Override
+    public String toString() {
+        return "Goal" + partialInstantiation;
+    }
 }

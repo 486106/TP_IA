@@ -62,4 +62,10 @@ public class BasicAction implements Action {
     public int getCost() {
         return cost;
     }
+   
+    // BasicAction
+    @Override
+    public String toString() {
+        return "Action(pre=" + precondition + ", eff=" + effect + ", cost=" + cost + ")";
+    }
 }

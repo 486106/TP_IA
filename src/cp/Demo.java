@@ -7,7 +7,6 @@ import modelling.DifferenceConstraint;
 
 /**
  * Démonstration : coloriage d'un graphe (3 pays voisins, 3 couleurs).
- * 
  * ici j'ai fais un demo pour voire l'application de mes solver 
  */
 public class Demo {
