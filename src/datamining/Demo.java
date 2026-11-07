@@ -43,7 +43,7 @@ public class Demo {
         // TID 6 : E
         db.add(new HashSet<>(Arrays.asList(e))) ;
 
-        System.out.println("=== Base de données ===");
+        System.out.println(" Ma Base de données");
         System.out.println("Items : " + items);
         System.out.println("Transactions : " + db.getTransactions().size());
 
@@ -51,7 +51,7 @@ public class Demo {
         // 3. Extraire les itemsets fréquents (minFrequency = 2/6 ≈ 0.34)
     
         float minFrequency = 2f / 6f;
-        System.out.println("\n=== Itemsets fréquents (minfr = " + minFrequency + ") ===");
+        System.out.println("\n= Itemsets fréquents (minfr = " + minFrequency + ") =");
 
         Apriori apriori = new Apriori(db);
         Set<Itemset> itemsets = apriori.extract(minFrequency);
@@ -65,8 +65,8 @@ public class Demo {
         // 4. Extraire les règles d'association (minConfidence = 0.5)
     
         float minConfidence = 0.5f;
-        System.out.println("\n=== Règles d'association (minfr = "
-                + minFrequency + ", minconf = " + minConfidence + ") ===");
+        System.out.println("\nRègles d'association (minfr = "
+                + minFrequency + ", minconf = " + minConfidence + ") =");
 
         BruteForceAssociationRuleMiner miner = new BruteForceAssociationRuleMiner(db);
         Set<AssociationRule> rules = miner.extract(minFrequency, minConfidence);
