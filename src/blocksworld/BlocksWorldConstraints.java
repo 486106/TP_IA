@@ -5,6 +5,9 @@ import modelling.*;
 
 /**
  * Exercice 2 : contraintes de base du monde des blocs.
+ * 1. on_b ≠ on_b'  (deux blocs ne peuvent pas être au même endroit)
+ * 2. (on_b = b') ⇒ fixed_b' = true  (si b est sur b', b' est indéplaçable)
+ * 3. (on_b = -p) ⇒ free_p = false   (si b est dans p, p n'est pas libre)
  */
 public class BlocksWorldConstraints {
 
@@ -30,12 +33,16 @@ public class BlocksWorldConstraints {
         for (int b = 0; b < n; b++)
             for (int b2 = 0; b2 < n; b2++)
                 if (b != b2)
-                    constraints.add(new Implication(bwVars.getOn(b), Set.of(b2), bwVars.getFixed(b2), Set.of(true)));
+                    constraints.add(new Implication(
+                            bwVars.getOn(b), Set.of(b2),
+                            bwVars.getFixed(b2), Set.of(true)));
 
         // Contrainte 3 : (on_b = -p) ⇒ free_p = false
         for (int b = 0; b < n; b++)
             for (int p = 1; p <= m; p++)
-                constraints.add(new Implication(bwVars.getOn(b), Set.of(-p), bwVars.getFree(p), Set.of(false)));
+                constraints.add(new Implication(
+                        bwVars.getOn(b), Set.of(-p),
+                        bwVars.getFree(p), Set.of(false)));
     }
 
     public Set<Constraint> getConstraints() { return constraints; }

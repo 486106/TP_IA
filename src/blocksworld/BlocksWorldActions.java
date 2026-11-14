@@ -6,6 +6,11 @@ import modelling.Variable;
 
 /**
  * Exercice 6 : les 4 types d'actions du monde des blocs.
+ * 
+ * 1. Déplacer b de b' (bloc) vers b'' (bloc)
+ * 2. Déplacer b de b' (bloc) vers pile vide p
+ * 3. Déplacer b du dessous de pile p vers b'' (bloc)
+ * 4. Déplacer b du dessous de pile p vers pile vide p'
  */
 public class BlocksWorldActions {
 
@@ -22,7 +27,9 @@ public class BlocksWorldActions {
         int n = bwVars.getNbBlocks();
         int m = bwVars.getNbPiles();
 
-        // Action 1 : déplacer b de b' vers b''
+        // ============================================
+        // Action 1 : déplacer b de b1 (bloc) vers b2 (bloc)
+        // ============================================
         for (int b = 0; b < n; b++) {
             for (int b1 = 0; b1 < n; b1++) {
                 for (int b2 = 0; b2 < n; b2++) {
@@ -43,7 +50,9 @@ public class BlocksWorldActions {
             }
         }
 
-        // Action 2 : déplacer b de b' vers une pile vide p
+        // ============================================
+        // Action 2 : déplacer b de b1 (bloc) vers pile p
+        // ============================================
         for (int b = 0; b < n; b++) {
             for (int b1 = 0; b1 < n; b1++) {
                 for (int p = 1; p <= m; p++) {
@@ -64,7 +73,9 @@ public class BlocksWorldActions {
             }
         }
 
-        // Action 3 : déplacer b du dessous de p vers b'
+        // ============================================
+        // Action 3 : déplacer b du dessous de pile p vers b2 (bloc)
+        // ============================================
         for (int b = 0; b < n; b++) {
             for (int p = 1; p <= m; p++) {
                 for (int b2 = 0; b2 < n; b2++) {
@@ -85,7 +96,9 @@ public class BlocksWorldActions {
             }
         }
 
-        // Action 4 : déplacer b du dessous de p vers une pile vide p'
+        // ============================================
+        // Action 4 : déplacer b du dessous de pile p vers pile p2
+        // ============================================
         for (int b = 0; b < n; b++) {
             for (int p = 1; p <= m; p++) {
                 for (int p2 = 1; p2 <= m; p2++) {

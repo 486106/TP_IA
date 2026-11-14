@@ -1,52 +1,53 @@
 package blocksworld;
 
-import cp.*;
 import java.util.*;
 import modelling.*;
+import cp.*;
 
 /**
  * Exercices 9 et 10 : résolution CSP du monde des blocs.
- * - Exercice 9 : avec contraintes régulières
- * - Exercice 10 : avec contraintes croissantes, puis régulières + croissantes
+ * 
+ * Ex 9 : contraintes régulières
+ * Ex 10 : contraintes croissantes, puis régulières + croissantes
  */
-public class BlocksWorldCSP {
+public class DemoCSP {
 
     public static void main(String[] args) {
         int nbBlocks = 3, nbPiles = 2;
 
         BlocksWorldVariables bwVars = new BlocksWorldVariables(nbBlocks, nbPiles);
-        BlocksWorldConstraints bwConstraints = new BlocksWorldConstraints(bwVars);
-        RegularConstraints regConstraints = new RegularConstraints(bwVars);
-        GrowingConstraints growConstraints = new GrowingConstraints(bwVars);
+        BlocksWorldConstraints bwC = new BlocksWorldConstraints(bwVars);
+        RegularConstraints regC = new RegularConstraints(bwVars);
+        GrowingConstraints growC = new GrowingConstraints(bwVars);
 
         System.out.println("=== CSP : Monde des blocs ===");
         System.out.println("Blocs : " + nbBlocks + ", Piles : " + nbPiles);
         System.out.println("Variables : " + bwVars.getVariables().size());
-        System.out.println("Contraintes de base : " + bwConstraints.getConstraints().size());
+        System.out.println("Contraintes de base : " + bwC.getConstraints().size());
 
         // ============================================
-        // Exercice 9 : contraintes régulières
+        // Exercice 9 : régulières
         // ============================================
         System.out.println("\n=== Exercice 9 : Configuration régulière ===");
-        Set<Constraint> regAll = new HashSet<>(bwConstraints.getConstraints());
-        regAll.addAll(regConstraints.getConstraints());
+        Set<Constraint> regAll = new HashSet<>(bwC.getConstraints());
+        regAll.addAll(regC.getConstraints());
         testSolvers(regAll, bwVars);
 
         // ============================================
-        // Exercice 10 : contraintes croissantes
+        // Exercice 10 : croissantes
         // ============================================
         System.out.println("\n=== Exercice 10 : Configuration croissante ===");
-        Set<Constraint> growAll = new HashSet<>(bwConstraints.getConstraints());
-        growAll.addAll(growConstraints.getConstraints());
+        Set<Constraint> growAll = new HashSet<>(bwC.getConstraints());
+        growAll.addAll(growC.getConstraints());
         testSolvers(growAll, bwVars);
 
         // ============================================
         // Exercice 10 (suite) : régulières + croissantes
         // ============================================
         System.out.println("\n=== Exercice 10 : Régulière ET croissante ===");
-        Set<Constraint> regGrowAll = new HashSet<>(bwConstraints.getConstraints());
-        regGrowAll.addAll(regConstraints.getConstraints());
-        regGrowAll.addAll(growConstraints.getConstraints());
+        Set<Constraint> regGrowAll = new HashSet<>(bwC.getConstraints());
+        regGrowAll.addAll(regC.getConstraints());
+        regGrowAll.addAll(growC.getConstraints());
         testSolvers(regGrowAll, bwVars);
     }
 
@@ -76,10 +77,19 @@ public class BlocksWorldCSP {
     }
 
     private static void printResult(String solver, Map<Variable, Object> solution, double timeMs) {
-        if (solution == null) {
-            System.out.printf("  %-20s : ❌ Pas de solution (%.2f ms)%n", solver, timeMs);
-        } else {
-            System.out.printf("  %-20s : ✅ Solution (%.2f ms)%n", solver, timeMs);
+    if (solution == null) {
+        System.out.printf("  %-20s : Pas de solution (%.2f ms)%n", solver, timeMs);
+    } else {
+        System.out.printf("  %-20s : Solution (%.2f ms)%n", solver, timeMs);
+        // Afficher les variables on_b
+        List<Variable> onVars = new ArrayList<>();
+        for (Variable v : solution.keySet()) {
+            if (v.getName().startsWith("on_")) onVars.add(v);
+        }
+        onVars.sort(Comparator.comparing(Variable::getName));
+        for (Variable v : onVars) {
+            System.out.println("      " + v + " = " + solution.get(v));
         }
     }
+}
 }
