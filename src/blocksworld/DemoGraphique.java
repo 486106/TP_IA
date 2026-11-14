@@ -66,9 +66,11 @@ public class DemoGraphique {
 
         List<Planner> planners = new ArrayList<>();
         List<String> names = new ArrayList<>();
+        
 
-        planners.add(new DFSPlanner(init, bwActions.getActions(), goal));
-        names.add("DFS");
+        /// il n'est pas optimiser le risque de stackoverflow
+        //planners.add(new DFSPlanner(init, bwActions.getActions(), goal));
+        //names.add("DFS");
 
         planners.add(new BFSPlanner(init, bwActions.getActions(), goal));
         names.add("BFS");
