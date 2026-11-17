@@ -61,4 +61,12 @@ public class BlocksWorldVariables {
         for (Variable v : variables) if (v.getName().equals(name)) return v;
         return null;
     }
+
+    @Override
+    public String toString() {
+        return "BlocksWorld{nbBlocks=" + nbBlocks
+                + ", nbPiles=" + nbPiles
+                + ", variables=" + variables.size()
+                + ", domains=" + domains.size() + "}";
+    }
 }
