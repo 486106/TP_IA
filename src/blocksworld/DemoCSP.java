@@ -1,8 +1,8 @@
 package blocksworld;
 
+import cp.*;
 import java.util.*;
 import modelling.*;
-import cp.*;
 
 /**
  * Exercices 9 et 10 : résolution CSP du monde des blocs.
@@ -25,25 +25,25 @@ public class DemoCSP {
         System.out.println("Variables : " + bwVars.getVariables().size());
         System.out.println("Contraintes de base : " + bwC.getConstraints().size());
 
-        // ============================================
+        // 
         // Exercice 9 : régulières
-        // ============================================
+        // 
         System.out.println("\n=== Exercice 9 : Configuration régulière ===");
         Set<Constraint> regAll = new HashSet<>(bwC.getConstraints());
         regAll.addAll(regC.getConstraints());
         testSolvers(regAll, bwVars);
 
-        // ============================================
+        // 
         // Exercice 10 : croissantes
-        // ============================================
+        // 
         System.out.println("\n=== Exercice 10 : Configuration croissante ===");
         Set<Constraint> growAll = new HashSet<>(bwC.getConstraints());
         growAll.addAll(growC.getConstraints());
         testSolvers(growAll, bwVars);
 
-        // ============================================
+        // 
         // Exercice 10 (suite) : régulières + croissantes
-        // ============================================
+        // 
         System.out.println("\n=== Exercice 10 : Régulière ET croissante ===");
         Set<Constraint> regGrowAll = new HashSet<>(bwC.getConstraints());
         regGrowAll.addAll(regC.getConstraints());

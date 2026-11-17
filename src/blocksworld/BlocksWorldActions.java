@@ -1,8 +1,8 @@
 package blocksworld;
 
 import java.util.*;
-import planning.*;
 import modelling.Variable;
+import planning.*;
 
 /**
  * Exercice 6 : les 4 types d'actions du monde des blocs.
@@ -27,9 +27,9 @@ public class BlocksWorldActions {
         int n = bwVars.getNbBlocks();
         int m = bwVars.getNbPiles();
 
-        // ============================================
+        // 
         // Action 1 : déplacer b de b1 (bloc) vers b2 (bloc)
-        // ============================================
+        // 
         for (int b = 0; b < n; b++) {
             for (int b1 = 0; b1 < n; b1++) {
                 for (int b2 = 0; b2 < n; b2++) {
@@ -50,9 +50,9 @@ public class BlocksWorldActions {
             }
         }
 
-        // ============================================
+        // 
         // Action 2 : déplacer b de b1 (bloc) vers pile p
-        // ============================================
+        // 
         for (int b = 0; b < n; b++) {
             for (int b1 = 0; b1 < n; b1++) {
                 for (int p = 1; p <= m; p++) {
@@ -73,9 +73,9 @@ public class BlocksWorldActions {
             }
         }
 
-        // ============================================
+        // 
         // Action 3 : déplacer b du dessous de pile p vers b2 (bloc)
-        // ============================================
+        // 
         for (int b = 0; b < n; b++) {
             for (int p = 1; p <= m; p++) {
                 for (int b2 = 0; b2 < n; b2++) {
@@ -96,9 +96,9 @@ public class BlocksWorldActions {
             }
         }
 
-        // ============================================
+        // 
         // Action 4 : déplacer b du dessous de pile p vers pile p2
-        // ============================================
+        // 
         for (int b = 0; b < n; b++) {
             for (int p = 1; p <= m; p++) {
                 for (int p2 = 1; p2 <= m; p2++) {

@@ -32,9 +32,9 @@ public class DemoExtraction {
         System.out.println("Paramètres : minfr = " + minFrequency
                 + ", minconf = " + minConfidence);
 
-        // ============================================
+        // 
         // 1. BWGenerator avec contraintes modérées
-        // ============================================
+        // 
         BWGenerator gen = new BWGenerator(nbBlocks, nbPiles);
 
         // Contraintes modérées (0.7-0.8) : forcent des motifs fréquents
@@ -46,9 +46,9 @@ public class DemoExtraction {
         gen.setOnTable(4, 2, 0.75);      // on-table_4_3 fréquent
         gen.setClear(0, 0.8);             // fixed_0 fréquent (bloc 0 clear)
 
-        // ============================================
+        // 
         // 2. Générer la base de données
-        // ============================================
+        // 
         BooleanDatabase db = new BooleanDatabase(prop.getVariables());
         Random random = new Random(42);
 
@@ -58,9 +58,9 @@ public class DemoExtraction {
         }
         System.out.println("Transactions : " + db.getTransactions().size());
 
-        // ============================================
+        // 
         // 3. Itemsets fréquents (séparés, triés)
-        // ============================================
+        // 
         System.out.println("\n=== Itemsets fréquents ===");
         Apriori apriori = new Apriori(db);
         Set<Itemset> itemsets = apriori.extract(minFrequency);
@@ -76,9 +76,9 @@ public class DemoExtraction {
                     + " (freq = " + String.format("%.3f", itemset.getFrequency()) + ")");
         }
 
-        // ============================================
+        // 
         // 4. Règles d'association (séparées, triées)
-        // ============================================
+        // 
         System.out.println("\n=== Règles d'association ===");
         BruteForceAssociationRuleMiner miner = new BruteForceAssociationRuleMiner(db);
         Set<AssociationRule> rules = miner.extract(minFrequency, minConfidence);

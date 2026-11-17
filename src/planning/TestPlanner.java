@@ -5,9 +5,9 @@ import modelling.Variable;
 
 public class TestPlanner {
     public static void main(String[] args) {
-        // ============================================
+        // 
         // Problème de test
-        // ============================================
+        // 
         Set<Object> domain = new HashSet<>();
         domain.add(0);
         domain.add(1);
@@ -55,9 +55,9 @@ public class TestPlanner {
         System.out.println("=== Comparaison des planificateurs ===");
         System.out.println("(même problème : x:0→2, y:0→2)\n");
         
-        // ============================================
+        // 
         // DFS
-        // ============================================
+        // 
         DFSPlanner dfs = new DFSPlanner(initialState, actions, goal);
         dfs.activateNodeCount(true);
         long t1 = System.nanoTime();
@@ -66,27 +66,27 @@ public class TestPlanner {
         System.out.println("DFS     : " + (plan != null ? plan.size() : "null") 
             + " actions, " + dfs.getExploredNodes() + " nœuds");
         
-        // ============================================
+        // 
         // BFS
-        // ============================================
+        // 
         BFSPlanner bfs = new BFSPlanner(initialState, actions, goal);
         bfs.activateNodeCount(true);
         plan = bfs.plan();
         System.out.println("BFS     : " + (plan != null ? plan.size() : "null") 
             + " actions, " + bfs.getExploredNodes() + " nœuds");
         
-        // ============================================
+        // 
         // Dijkstra
-        // ============================================
+        // 
         DijkstraPlanner dijkstra = new DijkstraPlanner(initialState, actions, goal);
         dijkstra.activateNodeCount(true);
         plan = dijkstra.plan();
         System.out.println("Dijkstra: " + (plan != null ? plan.size() : "null") 
             + " actions, " + dijkstra.getExploredNodes() + " nœuds");
         
-        // ============================================
+        // 
         // A* avec h = 0 (équivalent Dijkstra)
-        // ============================================
+        // 
         Heuristic h0 = new Heuristic() {
             @Override
             public float estimate(Map<Variable, Object> state) {
@@ -99,10 +99,10 @@ public class TestPlanner {
         System.out.println("A* (h=0): " + (plan != null ? plan.size() : "null") 
             + " actions, " + astar0.getExploredNodes() + " nœuds");
         
-        // ============================================
+        // 
         // A* avec heuristique admissible
         // (nb de variables du but non satisfaites)
-        // ============================================
+        // 
         Heuristic hSimple = new Heuristic() {
             @Override
             public float estimate(Map<Variable, Object> state) {

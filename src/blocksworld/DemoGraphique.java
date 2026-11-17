@@ -30,9 +30,9 @@ public class DemoGraphique {
         BlocksWorldVariables bwVars = new BlocksWorldVariables(nbBlocks, nbPiles);
         BlocksWorldActions bwActions = new BlocksWorldActions(bwVars);
 
-        // ============================================
-        // État initial
-        // ============================================
+        // 
+        // État initial est ici
+        // 
         Map<Variable, Object> init = new HashMap<>();
         init.put(bwVars.getOn(0), -1);
         init.put(bwVars.getOn(1), 0);
@@ -50,18 +50,18 @@ public class DemoGraphique {
         init.put(bwVars.getFree(4), true);
         init.put(bwVars.getFree(5), true);
 
-        // ============================================
-        // But
-        // ============================================
+        // 
+        // notre but est ici
+        // 
         Map<Variable, Object> goalMap = new HashMap<>();
         goalMap.put(bwVars.getOn(0), -1);
         goalMap.put(bwVars.getOn(3), 0);
         goalMap.put(bwVars.getOn(4), 3);
         Goal goal = new BasicGoal(goalMap);
 
-        // ============================================
-        // Lancer TOUS les planificateurs
-        // ============================================
+        //
+        // Lancer TOUS les planificateurs mais j'ai commenter le bsf 
+        // 
         System.out.println("=== Planification : tous les planificateurs ===");
 
         List<Planner> planners = new ArrayList<>();
@@ -97,9 +97,9 @@ public class DemoGraphique {
                     names.get(i), planStr, timeMs);
         }
 
-        // ============================================
+        // 
         // Afficher une fenêtre par planificateur
-        // ============================================
+        // 
         for (int i = 0; i < planners.size(); i++) {
             if (plans.get(i) != null && !plans.get(i).isEmpty()) {
                 afficherPlan(names.get(i), init, plans.get(i), bwVars, nbBlocks, i);
