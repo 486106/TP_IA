@@ -4,13 +4,6 @@ import java.util.*;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import modelling.Variable;
-import planning.Action;
-import planning.AStarPlanner;
-import planning.BFSPlanner;
-import planning.DFSPlanner;
-import planning.DijkstraPlanner;
-import planning.Heuristic;
-import planning.Planner;
 import planning.*;
 import bwmodel.BWState;
 import bwmodel.BWStateBuilder;
@@ -24,53 +17,56 @@ import bwui.BWComponent;
 public class DemoGraphique {
 
     public static void main(String[] args) throws InterruptedException {
-        int nbBlocks = 5;
-        int nbPiles = 5;
+        int nbBlocks = 4;
+        int nbPiles = 4;
 
         BlocksWorldVariables bwVars = new BlocksWorldVariables(nbBlocks, nbPiles);
         BlocksWorldActions bwActions = new BlocksWorldActions(bwVars);
-
-        // 
+        
         // État initial est ici
+        // Pile 1 : 1 sur 0 sur table
+        // Pile 2 : 3 sur 2 sur table
+        // Pile 3, 4 : vides
         // 
         Map<Variable, Object> init = new HashMap<>();
-        init.put(bwVars.getOn(0), -1);
-        init.put(bwVars.getOn(1), 0);
-        init.put(bwVars.getOn(2), 1);
-        init.put(bwVars.getOn(3), -2);
-        init.put(bwVars.getOn(4), -3);
-        init.put(bwVars.getFixed(0), true);
-        init.put(bwVars.getFixed(1), true);
-        init.put(bwVars.getFixed(2), false);
-        init.put(bwVars.getFixed(3), false);
-        init.put(bwVars.getFixed(4), false);
-        init.put(bwVars.getFree(1), false);
-        init.put(bwVars.getFree(2), false);
-        init.put(bwVars.getFree(3), false);
-        init.put(bwVars.getFree(4), true);
-        init.put(bwVars.getFree(5), true);
+        init.put(bwVars.getOn(0), -1);   // bloc 0 sur table pile 1
+        init.put(bwVars.getOn(1), 0);    // bloc 1 sur bloc 0
+        init.put(bwVars.getOn(2), -2);   // bloc 2 sur table pile 2
+        init.put(bwVars.getOn(3), 2);    // bloc 3 sur bloc 2
 
-        // 
-        // notre but est ici
-        // 
+        init.put(bwVars.getFixed(0), true);   // bloc 1 sur 0
+        init.put(bwVars.getFixed(1), false);  // bloc 1 en haut
+        init.put(bwVars.getFixed(2), true);   // bloc 3 sur 2
+        init.put(bwVars.getFixed(3), false);  // bloc 3 en haut
+
+        init.put(bwVars.getFree(1), false);   // pile 1 occupée
+        init.put(bwVars.getFree(2), false);   // pile 2 occupée
+        init.put(bwVars.getFree(3), true);    // pile 3 libre
+        init.put(bwVars.getFree(4), true);    // pile 4 libre
+
+        // =
+        // But : 2 sur 0, 3 sur 2, 1 sur table pile 2
+        // Pile 1 : 2 sur 0 sur table
+        // Pile 2 : 1 sur table
+        // (3 est déjà sur 2)
+        // =
         Map<Variable, Object> goalMap = new HashMap<>();
-        goalMap.put(bwVars.getOn(0), -1);
-        goalMap.put(bwVars.getOn(3), 0);
-        goalMap.put(bwVars.getOn(4), 3);
+        goalMap.put(bwVars.getOn(0), -1);  // bloc 0 sur table pile 1
+        goalMap.put(bwVars.getOn(2), 0);   // bloc 2 sur bloc 0
+        goalMap.put(bwVars.getOn(3), 2);   // bloc 3 sur bloc 2
+        goalMap.put(bwVars.getOn(1), -2);  // bloc 1 sur table pile 2
         Goal goal = new BasicGoal(goalMap);
 
-        //
-        // Lancer TOUS les planificateurs mais j'ai commenter le bsf 
-        // 
+        
         System.out.println("=== Planification : tous les planificateurs ===");
 
         List<Planner> planners = new ArrayList<>();
         List<String> names = new ArrayList<>();
         
 
-        /// il n'est pas optimiser le risque de stackoverflow
-        //planners.add(new DFSPlanner(init, bwActions.getActions(), goal));
-        //names.add("DFS");
+        
+        planners.add(new DFSPlanner(init, bwActions.getActions(), goal));
+        names.add("DFS");
 
         planners.add(new BFSPlanner(init, bwActions.getActions(), goal));
         names.add("BFS");

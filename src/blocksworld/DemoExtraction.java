@@ -2,7 +2,6 @@ package blocksworld;
 
 import java.util.*;
 import datamining.*;
-import modelling.*;
 import bwgenerator.BWGenerator;
 
 /**
